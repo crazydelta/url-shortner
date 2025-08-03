@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Full URL Shortener API Test Suite",
+    "_postman_id": "url-shortener-complete-suite",
+    "description": "Full test coverage for Flask-based URL shortener",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "2 - Shorten Valid URL",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"short_code\", jsonData.short_code);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://example.com/test-1754209623\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/shorten",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "api",
+            "shorten"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 - Redirect Using Valid Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/{{short_code}}",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "{{short_code}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 - Get Stats for Valid Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/stats/{{short_code}}",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "api",
+            "stats",
+            "{{short_code}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 - Shorten Invalid URL",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"not-a-url\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/shorten",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "api",
+            "shorten"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6 - Redirect Using Invalid Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/invalid123",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "invalid123"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7 - Get Stats for Invalid Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/stats/invalid123",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "api",
+            "stats",
+            "invalid123"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "short_code",
+      "value": ""
+    }
+  ]
+}
